@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/logo/logo.webp" />
+    <title>Tender Hearts Group of Schools</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+      * {
+        font-family: "Raleway", sans-serif;
+      }
+      .abt {
+        font-family: "Oswald", sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      #my-loader {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+    </style>
+    <script>
+      const baseUrl = "https://ths.digitalnawab.com/";
+      const apiUrl = "https://ths.digitalnawab.com/api/meta-seo";
+      const currentPath = window.location.pathname; // e.g., "/" or "/about"
+
+      fetch(apiUrl)
+        .then(response => response.json())
+        .then(data => {
+          // Extract path from each meta.url (part after .in)
+          const meta = data.find(item => {
+            const urlPath = new URL(item.url).pathname; // e.g., "/" or "/about"
+            return urlPath === currentPath;
+          }) || data[0]; // Fallback to first meta if no match
+
+          // Update title
+          document.title = meta.title;
+
+          // Update or create meta description
+          let descriptionMeta = document.querySelector('meta[name="description"]');
+          if (!descriptionMeta) {
+            descriptionMeta = document.createElement("meta");
+            descriptionMeta.name = "description";
+            document.head.appendChild(descriptionMeta);
+          }
+          descriptionMeta.content = meta.description;
+
+          // Update or create meta keywords
+          let keywordsMeta = document.querySelector('meta[name="keywords"]');
+          if (!keywordsMeta) {
+            keywordsMeta = document.createElement("meta");
+            keywordsMeta.name = "keywords";
+            document.head.appendChild(keywordsMeta);
+          }
+          keywordsMeta.content = meta.keyword;
+
+          // Update or create Open Graph meta tags
+          const ogTags = [
+            { property: "og:title", content: meta.title },
+            { property: "og:description", content: meta.description },
+            { property: "og:image", content: baseUrl + meta.image },
+            { property: "og:url", content: meta.url },
+          ];
+          ogTags.forEach(tag => {
+            let ogMeta = document.querySelector(`meta[property="${tag.property}"]`);
+            if (!ogMeta) {
+              ogMeta = document.createElement("meta");
+              ogMeta.setAttribute("property", tag.property);
+              document.head.appendChild(ogMeta);
+            }
+            ogMeta.content = tag.content;
+          });
+
+          // Update or create Twitter Card meta tags
+          const twitterTags = [
+            { name: "twitter:card", content: "summary_large_image" },
+            { name: "twitter:title", content: meta.title },
+            { name: "twitter:description", content: meta.description },
+            { name: "twitter:image", content: baseUrl + meta.image },
+          ];
+          twitterTags.forEach(tag => {
+            let twitterMeta = document.querySelector(`meta[name="${tag.name}"]`);
+            if (!twitterMeta) {
+              twitterMeta = document.createElement("meta");
+              twitterMeta.name = tag.name;
+              document.head.appendChild(twitterMeta);
+            }
+            twitterMeta.content = tag.content;
+          });
+        })
+        .catch(error => {
+          console.error("Failed to load meta tags:", error);
+        });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
