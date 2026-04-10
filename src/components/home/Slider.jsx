@@ -102,7 +102,8 @@ function Slider() {
                   <div>
                     <img
                       className="h-[55vh] w-full object-cover"
-                      src={slide.mobile_image}
+                      src={`https://ths.digitalnawab.com/${slide.mobile_image}`}
+                      // src={slide.mobile_image}
                       alt={slide.alt_text}
                     />
                   </div>

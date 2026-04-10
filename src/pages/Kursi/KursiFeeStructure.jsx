@@ -14,6 +14,18 @@ function KursiFeeStructure() {
       /> */}
       <div className="container mx-auto my-10 p-5">
         <div className=" pb-5">
+          <h1 className="text-4xl font-['lora'] font-[500]">THS International Branch Fee Structure 2026 -2027</h1>
+        </div>
+        <div className="p-5">
+          <iframe
+            src="/assets/pdf/KursiFee2627.pdf"
+            title="Iframe Example"
+            style={{ width: "100%", height: 720 }}
+          />
+        </div>
+      </div>
+      <div className="container mx-auto my-10 p-5">
+        <div className=" pb-5">
           <h1 className="text-4xl font-['lora'] font-[500]">THS International Branch Fee Structure 2025 -2026</h1>
         </div>
         <div className="p-5">
